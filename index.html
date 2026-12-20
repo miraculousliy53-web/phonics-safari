@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#164528"><title>Phonics Safari · World Map</title>
+<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="css/map-art.css">
+<link rel="stylesheet" href="css/dashboard.css" id="school-styles">
+</head><body>
+<div id="app"><div class="map-backdrop"></div><section id="modeView" class="mode-page" aria-label="Choose how to play" hidden>
+ <div class="mode-inner"><div class="mode-paw" aria-hidden="true">🐾</div><h1 class="mode-logo">PHONICS SAFARI</h1><p>Learn, read, rescue and explore!</p><div class="mode-buttons">
+ <button type="button" class="mode-choice primary" id="individualPlay"><span class="mode-icon">🌿</span><span><strong>Individual Play</strong><small>Explore the safari on your own.</small></span></button>
+ <button type="button" class="mode-choice" id="schoolPlay"><span class="mode-icon">🎒</span><span><strong>School Mode</strong><small>Enter your pupil code to save your progress.</small></span></button>
+ <button type="button" class="mode-choice admin" id="teacherPlay"><span class="mode-icon">📊</span><span><strong>Teacher Dashboard</strong><small>Manage classes, pupils and quiz results.</small></span></button>
+ </div><p class="mode-note">School features are a local demo. Use fictional names only.</p></div>
+</section>
+<section id="pupilView" class="mode-page" aria-label="Pupil login" hidden>
+ <div class="mode-inner"><div class="mode-paw" aria-hidden="true">🎒</div><h2>Enter your pupil code</h2><p>Ask your teacher for your Safari code.</p><form id="pupilLogin"><label for="pupilCode" style="font-weight:800">Pupil code</label><input id="pupilCode" name="code" placeholder="safari001" autocomplete="off" spellcheck="false" required maxlength="30"><button type="submit" class="pupil-submit">Start adventure ▶</button></form><p id="pupilLoginMsg" role="status" style="color:#a43b28"></p><p class="mode-note">Try the demo code <strong>safari001</strong> (new pupil).</p><button class="menu-back" id="pupilBack">← Main menu</button></div>
+</section>
+<section id="dashboardView" aria-label="Teacher dashboard" hidden>
+ <header class="td-header"><div class="td-brand"><span class="td-brand-icon">🌿</span><div><strong>Phonics Safari</strong><small>Teacher Dashboard</small></div></div><div class="td-header-right"><label for="roleSelect" style="font-size:12px;color:#c5d8c8">Preview as</label><select id="roleSelect" aria-label="Preview administrator or teacher role"></select><button id="dashboardBack" type="button">← Main menu</button></div></header>
+ <div class="td-wrap">
+ <div class="td-banner"><strong>LOCAL DEMO</strong><span>Data stays in this browser. Preview roles are not secure logins. Use fictional names only.</span></div>
+ <div class="td-title-row"><div><h1>Class overview</h1><p>Track Learn completion and quiz results across your classes.</p></div><div class="td-actions"><button type="button" class="td-secondary" id="teacherAccess">Manage teachers</button><button type="button" class="td-primary" id="exportCsv">↓ Export class CSV</button></div></div>
+ <div class="td-stats" id="dashboardStats"></div>
+ <div class="td-layout"><aside class="td-sidebar"><div class="td-side-head"><h2>Classes</h2><small id="classCount"></small></div><nav class="td-class-list" id="classList" aria-label="Class list"></nav></aside>
+ <main><section class="td-panel"><div class="td-panel-head"><div><h2 id="classHeading">Class</h2><small id="classInfo"></small></div><div class="td-actions"><button class="td-secondary" type="button" id="renameClass">Rename class</button><button class="td-primary" type="button" id="addPupils">+ Add pupils</button></div></div><div class="td-panel-body">
+ <div id="dashboardMessage" class="td-message" role="status" hidden></div><div class="td-editor" id="dashboardEditor" hidden></div><div class="td-filters"><input id="pupilSearch" class="td-input td-search" placeholder="Search pupil or code…" aria-label="Search pupils"><small id="pupilCount"></small></div><div class="td-table-wrap" id="pupilTable"></div><p class="td-csv-note">Quiz pass: 6/8. Best score determines rescue status. First and latest attempts are kept separately.</p></div></section>
+ <section class="td-panel td-details" id="pupilDetail" hidden></section>
+ </main></div><p class="td-footer">Created by @liynajwa · Prototype for English reading intervention</p></div>
+</section>
+
+<section id="mapView" aria-label="Safari World Map"><button type="button" class="map-menu" id="mapMenu">← Menu</button><span class="map-profile" id="mapProfile"></span><div class="map-stage">
+<picture class="map-picture"><source media="(min-width:700px) and (min-aspect-ratio:1/1)" srcset="assets/images/world-map-landscape-35abab5b4012.jpg"><img src="assets/images/world-map-portrait-20485887e431.jpg" alt="Phonics Safari World Map with a winding golden trail through five animal habitats"></picture>
+<div id="mapStops"></div><button class="collection-launch" id="openCollection" type="button"><span class="paw">🐾</span><span>My Safari</span><span class="counter" id="mapCount">0 / 21</span></button><span class="creator">Created by @liynajwa</span>
+</div></section>
+<section id="collectionView" aria-label="My Safari collection" hidden><div class="collection-head"><button class="back-map" id="collectionBack">← World Map</button><h1 class="collection-title">🐾 My Safari</h1></div><div class="collection-summary"><strong id="collectionCount">0 / 21 animals</strong><div class="collection-meter" role="progressbar" aria-valuemin="0" aria-valuemax="21" id="collectionMeter"><span id="collectionFill" style="width:0%"></span></div></div><div id="collectionGroups"></div></section>
+<section id="gameView" aria-label="Safari zone" hidden><div class="world-bar"><button type="button" id="gameBack">← World Map</button><strong id="zoneHeading"></strong><span class="top-count" id="gameCount">🐾 0/21</span></div><div id="gameHost"><div id="gameLoading"><p>Entering the safari…</p><small>Getting your zone ready.</small></div></div></section>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<script id="world-catalog" type="application/json">[{"title":"Bamboo Forest","animals":[{"name":"Panda","family":"ad","thumb":"assets/images/world-5-07f81aa6af57.jpg"},{"name":"Monkey","family":"ar","thumb":"assets/images/world-6-5bebac6a81e2.jpg"},{"name":"Tiger","family":"an","thumb":"assets/images/world-7-dc9452021a5c.jpg"},{"name":"Elephant","family":"ap","thumb":"assets/images/world-8-240e1a48ddea.jpg"},{"name":"Giraffe","family":"at","thumb":"assets/images/world-9-e2c9a1ed0782.jpg"},{"name":"Leopard","family":"ag","thumb":"assets/images/world-10-3bd2ae0c007b.jpg"}]},{"title":"Golden Grassland","animals":[{"name":"Lion","family":"et","thumb":"assets/images/world-11-6903a66c6906.jpg"},{"name":"Zebra","family":"en","thumb":"assets/images/world-12-912a52b7515e.jpg"},{"name":"Rhino","family":"ed","thumb":"assets/images/world-13-b9033a66cc84.jpg"}]},{"title":"Crystal River","animals":[{"name":"Hippo","family":"ig","thumb":"assets/images/world-14-1ea337131009.jpg"},{"name":"Crocodile","family":"in","thumb":"assets/images/world-15-8338670f13b1.jpg"},{"name":"Flamingo","family":"ip","thumb":"assets/images/world-16-05d5047d45ec.jpg"},{"name":"Otter","family":"it","thumb":"assets/images/world-17-4f01b7d91234.jpg"}]},{"title":"Wild Mountain","animals":[{"name":"Raccoon","family":"ob","thumb":"assets/images/world-18-526cbe3fd866.jpg"},{"name":"Bear","family":"og","thumb":"assets/images/world-19-5f6fa767ad92.jpg"},{"name":"Fox","family":"op","thumb":"assets/images/world-20-f5d5e7690d8e.jpg"},{"name":"Deer","family":"ot","thumb":"assets/images/world-21-ef55dc49e603.jpg"}]},{"title":"Tropical Paradise","animals":[{"name":"Koala","family":"ub","thumb":"assets/images/world-22-5be09e7d1fcd.jpg"},{"name":"Sloth","family":"ug","thumb":"assets/images/world-23-716da40bb08b.jpg"},{"name":"Kangaroo","family":"un","thumb":"assets/images/world-24-ec78a339e2e0.jpg"},{"name":"Parrot","family":"ut","thumb":"assets/images/world-25-92b1d768538f.jpg"}]}]</script>
+<script id="world-main" src="js/world.js"></script>
+<script id="school-demo" src="js/dashboard.js"></script>
+
+
+
+
+
+
+</body></html>
